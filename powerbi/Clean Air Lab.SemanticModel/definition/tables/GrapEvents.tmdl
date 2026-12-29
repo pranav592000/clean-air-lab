@@ -1,0 +1,82 @@
+table GrapEvents
+	lineageTag: 6e4d96dc-204c-55f6-b17b-fdfc87ca6ee5
+
+	column Started
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 7d29d61d-e799-5920-b1e0-bf601c552887
+		summarizeBy: none
+		sourceColumn: Started
+
+		annotation SummarizationSetBy = User
+
+	column Ended
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 5f1a1f13-0ed7-5206-a242-c1ee4f4c7a5e
+		summarizeBy: none
+		sourceColumn: Ended
+
+		annotation SummarizationSetBy = User
+
+	column Days
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dbac141-badc-579d-a8ed-88594af5950e
+		summarizeBy: none
+		sourceColumn: Days
+
+		annotation SummarizationSetBy = User
+
+	column 'AQI that day'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: c30bec14-e58e-5829-b99a-0d97112a770d
+		summarizeBy: none
+		sourceColumn: AQI that day
+
+		annotation SummarizationSetBy = User
+
+	column 'Change after 3 days'
+		dataType: double
+		formatString: 0%
+		lineageTag: 4bf1e1ac-f41b-5f3c-9d6e-ec413b3baf33
+		summarizeBy: none
+		sourceColumn: Change after 3 days
+
+		annotation SummarizationSetBy = User
+
+	column 'Look-alike change'
+		dataType: double
+		formatString: 0%
+		lineageTag: 02088187-7cdc-54b8-8f2d-efab38dda20d
+		summarizeBy: none
+		sourceColumn: Look-alike change
+
+		annotation SummarizationSetBy = User
+
+	column 'Extra change'
+		dataType: double
+		formatString: 0%
+		lineageTag: acff0e8c-41f8-5cbb-944d-74e5f0749560
+		summarizeBy: none
+		sourceColumn: Extra change
+
+		annotation SummarizationSetBy = User
+
+	partition GrapEvents = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"PZBNTgMxDIX3PcUcwBPFP4knSwRdILFBnCBiBoqKWqmdBb09sdPpJnlO3ueX+GOtl3WZYX+a2/pSb1d4en8d1kNdh7ne4PlQT9/LUL/W5TKwHV3h7Xw+jvX357gMn34N+7/1Uu/FjiLRiDhGhofMwCCZAikpjDFgbre2U0bbIwsZyO5OsEmcABuZOEyUnIzaG3Aq0Ko0FePEzQpdkrVoqCgHLdw5kdyTC4EFS95tbswPkAQaF1NQmdh8kdFyIiWvohqVxtji/JldZsBGccCixVIY/VsofA9V6ZylMWyypTWjZAOKg4jog4mTOtnm4O/MHuMfdEnRJsoaRKVPcOpRUe8NkHj3Dw=="
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"Started", type date}, {"Ended", type date}, {"Days", Int64.Type}, {"AQI that day", type number}, {"Change after 3 days", type number}, {"Look-alike change", type number}, {"Extra change", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

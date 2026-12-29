@@ -1,0 +1,96 @@
+table Diwali
+	lineageTag: a33be453-6c16-53b9-950c-b62ed2e03fb2
+
+	column City
+		dataType: string
+		lineageTag: 8f24aa54-4745-509a-80d1-85111730dc55
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: string
+		lineageTag: 6512c9f5-1649-5c49-a2ab-4557b80c8eaf
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Diwali
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: cc8f8ef2-f7be-59fe-87a2-4964dfd63fc7
+		summarizeBy: none
+		sourceColumn: Diwali
+
+		annotation SummarizationSetBy = User
+
+	column 'AQI before'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b29d401c-4354-516c-ac08-aeaad26c643e
+		summarizeBy: none
+		sourceColumn: AQI before
+
+		annotation SummarizationSetBy = User
+
+	column 'AQI after'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: abbea385-0b3e-533c-98b9-426bb73f97e4
+		summarizeBy: none
+		sourceColumn: AQI after
+
+		annotation SummarizationSetBy = User
+
+	column 'Raw change'
+		dataType: double
+		formatString: 0%
+		lineageTag: d094051b-3048-5143-bceb-421620148fae
+		summarizeBy: none
+		sourceColumn: Raw change
+
+		annotation SummarizationSetBy = User
+
+	column 'Extra change'
+		dataType: double
+		formatString: 0%
+		lineageTag: 9f1800de-76aa-5366-b99c-5b725a37f4da
+		summarizeBy: none
+		sourceColumn: Extra change
+
+		annotation SummarizationSetBy = User
+
+	column 'Delhi rule'
+		dataType: string
+		lineageTag: efa50aa5-abb0-5c7f-ab74-76e17a8d38a2
+		summarizeBy: none
+		sourceColumn: Delhi rule
+
+		annotation SummarizationSetBy = User
+
+	column Ban
+		dataType: string
+		lineageTag: c8976ab9-e355-57aa-bbb8-f0b11560e6fb
+		summarizeBy: none
+		sourceColumn: Ban
+
+		annotation SummarizationSetBy = User
+
+	partition Diwali = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"lVhNjxw1EL3zK0Y5ey1X2WW7jmSDEAKEgBPHTtLJjjKZRZNZYP89r6pBxLPRrLm4dw7zxlXvo6r3dn9+DL+tyym82v+5HPbh65+/271e392fVv9zeXdeT+GX5c/dm7vl+H4N3/x1Pi3/fni1Hu72u9PDYQ0vl+NX/jFwoubHDaUb0sAksfdUA4tEkZpDitRzDzcppio1/Loc1t3r5Xhc3xrM7hHX+Q+r+3FDdJNayKwx91pCrjXWVLthUTYo1qzhxQ/7j/vz+nZ3d/9w+hR270/rety9OS1vPqynTy/CT+e79XTxA+qHXZbxA2RIrYcsOZJWsR/InfFIrUj4dgDc3R8Pj18C5eSH3ZrsshQLtRpKzZELro8f6ehSiplquL3/+PthPXsPnjaAyQ9vAKByiVRLDqVRTLnaxUrS6s1MXZ8DYz+82BK41chMjLaiyqYGRqJkj1aevVj2w2sELGmsOQmwchQqxkxpxjW3lJ+DKn7YtTKBgxKrdJAhiuIcigo7Bz3Rc1jih5eYgCVRawNW5UhJi2NVg1IAvxj5DLvD5/r5ol64+uF8QCZaIQwTTieQCbKMiNzypm6i//MTPz58fL08FT0ljgLMQKqxZ6dJi1oRhU0/8LCb8NPuj+X0+GXEQeWtxFIpaIs5ubazWQk3Ju55Cm8UOEk1G/ZApdhVN2+3Uhyz8iTmoHRqHTpC1SgRzBWXEiWrmnWy6lHulBmFWhCRGY8MUbr3URhimEIcRE/cYqMsYEZiq6IGhYwyZmi26kH7KDhKIfHylYicnOQN5VnEwQFkJrermUMZPrIGltw8OPJkHwfNEyODFEAGTSV7BiHRtz62a4jf3x8+LOflyYzIGBEFnVAI065IyJJCAZ+a6iTg6JkGrpsZlOF77dbHXmEdt2edhBxM0xFGGTYhC3EmS6WOVgMwF2TmFOKFbSCfBCmTUmwi3sCkxkyqdbLsS9OYfOAVRqLXlsTJhiBNPtT7JOZgmy6RIepQGBMGtN3YLbeAy3WS7YtZ0XyKQ6ZoQK0bJnXxwUNptpeDcWwfqJaR1CIni/kmzrqy8CTg6Jtkw7CZyhUgydhp6rNbU5mFHI1TNUKTGX8UzJ/eNjXmbWgohtMV0Nu79XhcLtcri9wcu21V2FKiVPgP5hEfdFiuZBLyM/PUAIELyCAG86DcKm7+SNhiJgEH65DijgWBS1mjKPu6wmZte6ZS50BH90iBwyFpShhj7KGrDdYmLC9pFnFwD1gpZmkbZ1nFYqiwwFUoPE928mLkAKmLqV/gFukWGqLVhZ5SnoQcZ05psacM8eO6Un1CNCu+6vWo/AxwHDnVtiyLoyIWle5sKt7QBLImMQfz2FZkXyXpGJDSXIxsFqotz5Y9eods302QFTbgmp0VjHDjKF3PtZfr8f1yeDg9PLEOFFQESB2I3ddMEQ8hlnnE0TmQIji3zNTmrHBrPnQIHpjGHMxTEJaQZejgvXVPtp7sspUKzUJeWAdNw94DcriIr9dZ1R/XR+OAOFhHGr4Mg2Njb0JbVohuhfM05OAdLLvFMhJSxALjWQ5Rbqtlr/Ogg3s69IiXTt+zsKH5yP2nBfMquvAPXjGqioVbx7LrYvf1yJbMPA86GEjYDFOtCXh7NG56b57EyjoNOTioWgarrZgZPfA5gXcg8g5cb+ft/R6L4Nn+J/B04WB7P95SBHuqb/zwA28JT/OwQ0/VUI0uJLDqth+QlG33yFdn0N8="
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"City", type text}, {"Year", type text}, {"Diwali", type date}, {"AQI before", type number}, {"AQI after", type number}, {"Raw change", type number}, {"Extra change", type number}, {"Delhi rule", type text}, {"Ban", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

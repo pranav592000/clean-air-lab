@@ -1,0 +1,46 @@
+table GrapPath
+	lineageTag: 5e9dbbf9-d39f-5036-8d7e-1e089a674910
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 23d5e266-12ab-5b1a-b1f1-da0cabcbb72c
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = User
+
+	column 'Stage IV'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: cd6eeb68-b4bb-5ce8-afda-721dd5672526
+		summarizeBy: none
+		sourceColumn: Stage IV
+
+		annotation SummarizationSetBy = User
+
+	column 'Look-alike days'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4c7734f6-49a4-52e1-8957-3948768a067f
+		summarizeBy: none
+		sourceColumn: Look-alike days
+
+		annotation SummarizationSetBy = User
+
+	partition GrapPath = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"Hc2xCsMwDATQXV+RD5CF4ztH8Z6l0K3Q3dBQSgoZ2iV/X6XLSYiHbumH3r79uQ6Xu173fUv9/drW4dGPjyQoWKxG0mZJRQHaqJjcICkWL9YUbTKXrAxLZRCXMWa2WZkZtPwNFXO1KvHVs3nkKePqCAm6NYmuirMRbpQf"
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"Day", Int64.Type}, {"Stage IV", type number}, {"Look-alike days", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

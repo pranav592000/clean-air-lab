@@ -1,0 +1,29 @@
+table CutVehicles
+	lineageTag: d8f53a80-a573-58d5-954a-3119ce6bcb4f
+
+
+	column 'Vehicles cut'
+		dataType: double
+		formatString: 0%
+		lineageTag: f36f7bcc-7155-540f-a334-c13cf38b46f8
+		summarizeBy: none
+		sourceColumn: Vehicles cut
+
+		annotation SummarizationSetBy = User
+
+	partition CutVehicles = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"C0vNyEzOSS1WSC4t4TLQMwBiQyA2AmJjIDYBYlMuAA=="
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"Vehicles cut", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

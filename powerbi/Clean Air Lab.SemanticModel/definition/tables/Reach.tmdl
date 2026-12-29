@@ -1,0 +1,39 @@
+table Reach
+	lineageTag: 53bc2f9f-1216-5565-890b-c05353cfd76f
+
+
+	column Reach
+		dataType: string
+		lineageTag: 905c41d0-090c-5913-ace3-5633c55a07c1
+		summarizeBy: none
+		sourceColumn: Reach
+		sortByColumn: 'Reach order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Reach order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 00ddba4b-5ad8-5bf5-9623-6197b5b58c5d
+		summarizeBy: none
+		sourceColumn: Reach order
+
+		annotation SummarizationSetBy = User
+
+	partition Reach = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"C0pNTM7QCQKRCvlFKalFXM6ZJZUK+Xk5lTqGEHZiXopCUWp6Zn6ejhEXAA=="
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"Reach", type text}, {"Reach order", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

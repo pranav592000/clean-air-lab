@@ -1,0 +1,29 @@
+table CutDust
+	lineageTag: cffb4794-d39f-571c-9039-aaee534e232b
+
+
+	column 'Dust cut'
+		dataType: double
+		formatString: 0%
+		lineageTag: 1ab96af5-5262-5599-8fb1-81b892d7d5d7
+		summarizeBy: none
+		sourceColumn: Dust cut
+
+		annotation SummarizationSetBy = User
+
+	partition CutDust = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"cyktLlFILi3hMtAzAGJDIDYCYmMgNgFiUy4A"
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"Dust cut", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

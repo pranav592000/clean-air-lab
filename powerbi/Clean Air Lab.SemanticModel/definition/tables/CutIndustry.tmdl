@@ -1,0 +1,29 @@
+table CutIndustry
+	lineageTag: eb9a6298-6d99-5718-aaf8-1f79575545c4
+
+
+	column 'Industry cut'
+		dataType: double
+		formatString: 0%
+		lineageTag: a30bfc92-f855-5ecc-acbb-76d430b0d0f2
+		summarizeBy: none
+		sourceColumn: Industry cut
+
+		annotation SummarizationSetBy = User
+
+	partition CutIndustry = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"88xLKS0uKapUSC4t4TLQMwBiQyA2AmJjIDYBYlMuAA=="
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"Industry cut", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

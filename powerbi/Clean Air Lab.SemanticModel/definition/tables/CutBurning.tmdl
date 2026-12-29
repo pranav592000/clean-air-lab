@@ -1,0 +1,29 @@
+table CutBurning
+	lineageTag: 7e772697-e4a5-587d-aece-d6b1a9d7dceb
+
+
+	column 'Burning cut'
+		dataType: double
+		formatString: 0%
+		lineageTag: 68a80e2e-4d08-5bc8-a886-e54316940dfd
+		summarizeBy: none
+		sourceColumn: Burning cut
+
+		annotation SummarizationSetBy = User
+
+	partition CutBurning = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"cyotysvMS1dILi3hMtAzAGJDIDYCYmMgNgFiUy4A"
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"Burning cut", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

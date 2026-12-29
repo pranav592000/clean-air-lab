@@ -1,0 +1,79 @@
+table Lockdown
+	lineageTag: 3598c327-f486-5e15-a105-d0a1d6e9faec
+
+	column City
+		dataType: string
+		lineageTag: 9fc76fc5-e895-5cd2-a8ff-e250902b0d60
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: string
+		lineageTag: f31f8379-2dde-57b3-b45e-36af440982db
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Kind
+		dataType: string
+		lineageTag: d98721c5-c335-5aba-90ff-ee0e889ce733
+		summarizeBy: none
+		sourceColumn: Kind
+
+		annotation SummarizationSetBy = User
+
+	column Gap
+		dataType: double
+		formatString: 0%
+		lineageTag: b8925f58-a02a-53cd-883e-45321ce3ec7b
+		summarizeBy: none
+		sourceColumn: Gap
+
+		annotation SummarizationSetBy = User
+
+	column 'Gap vs early year'
+		dataType: double
+		formatString: 0%
+		lineageTag: e77fdf69-28b0-560d-9934-14cc12c9de00
+		summarizeBy: none
+		sourceColumn: Gap vs early year
+
+		annotation SummarizationSetBy = User
+
+	column Actual
+		dataType: double
+		formatString: #,0.0
+		lineageTag: bf6b181e-a5ca-5231-9291-e87059e8948a
+		summarizeBy: none
+		sourceColumn: Actual
+
+		annotation SummarizationSetBy = User
+
+	column Expected
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f73fde3c-a14d-52bc-beaf-2113dfddc1f1
+		summarizeBy: none
+		sourceColumn: Expected
+
+		annotation SummarizationSetBy = User
+
+	partition Lockdown = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"bVZBbiQ3DLzPK/wArSBSIkUeEyfIYRPknOPEHqyNdeyFd5zEv09RbWS6W2PA0NjT1SSLxaJuH8/v6Y/T8TV9fny+T78cv8Xvzd/fb/C/p/eb9/jqh7vz2/Ep/fzvt9Pd+XR/+On09PCYuFBPv58fTq/jqe/pU8nce08lly6aqHlmKYoHObNSu+BsgwOsMQW84LvE5JnUW6LO2VRXON/hqLQ2cCKBo1yaJTLNVsz/h3FJv77cfb1/+ef5ZvwFRG19HLVLIpJcnG0EdJNLQGS1KxCR4iDpeFyRaK0EXMuirhcc7xIt7jXqLFwT15aZakPCNVfWeoHVfTiirstpCKOW2d1RYcTrcgG2fTxqC6FoEXnH0yU+1OxVVzDZw9Q4aGUJGjn3irSpU2ZeV6cTK60v4aoPVoTx6mClWjv89vbXn8frciFtC50sNeFxqIST1dzRyxXOpnhqOtKlhCyJ1ROa3miD8gnFdYizVk4dSYJJoFuzekFd0wpgdYhFnZIq4qEZFsWJrJCzVrgNHHlBJM+lSDLL4GWF2iulCrgPDGIShVKCEhQpzVawup+EJotQRFryll3QOaNsoivUJBMbPNZiKbRhGFbUpcq+AsnUtUohZtThqfeshoiQyJqLSSGYcP9QSk8aJOAdMaj4OXx+efp6PB+vOUNRtZRUsnUUpJSlOK0BkyWoL5IqISmD4MGnghC3vsJd6zNVrZccwYdCV71mTHZdQ2mfYy8LTqoFfwUphpqd2zrVqdXo2Zi2QngcBJJ5VIjD17DJFErt7eOsIeTK6LmVrL2vudx1e0nww8N66uCeMa7AG2G4V7i54QUmF3UiHlrBFS4BqxThTX06j7cvtuBwW4GZw7iSxun9cPtwen4+Xl0HNaxi8GqpS27imgTzzSRr2L71BRILq2wD1OHsYFVgaSvQ1fl2tGaYLLhuHWlblOlr2DTcXBZnLrFydDSzR9M7eVsDefYurUPYnMRg0OgJ4FplA5vmu+rScw9OClxrwRlMZY1r87DK2HQcFouA4HAxsV7WPZibXoLgEAsCQpWdq8ZZSt3wOe8C+mDTYA/iI8M4hTsffjw9fzk+vb2+XV0H1WX0vWG5SsMbVMMwm9kOOd0fvEWujIELK3LDYhhrCJ65Ae4l0+owwGgCFUVx2GOYeJhM2wCvyibuNpE16o0OQqbhuCpct9h5MTg082kMVEiVDPsEc0i+jzo5BlxwHLg9hNEwRDGcg3QLnD3DnBdvC2/CfazqWIJQwy7b2TXcbFESXgHbUCRvMGTpvkXOEhquwTQGgxl0xYAUoy1Op1udLAoquB0gkqNa7JlBz+3LI3bM+eX1dHW4sFYWZsN5JNYfXEBDWVDCFju73IdZKfTaDNseaokJxc3w8B8="
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"City", type text}, {"Year", type text}, {"Kind", type text}, {"Gap", type number}, {"Gap vs early year", type number}, {"Actual", type number}, {"Expected", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

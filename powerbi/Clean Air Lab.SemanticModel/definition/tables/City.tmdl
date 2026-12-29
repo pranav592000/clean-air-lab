@@ -1,0 +1,137 @@
+table City
+	lineageTag: d1b6a5f4-9fe7-5d5e-b08e-4fbeba755153
+
+	column City
+		dataType: string
+		isKey
+		lineageTag: d792c32f-feef-52a6-a097-36978cccbf09
+		summarizeBy: none
+		sourceColumn: City
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = User
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b4af1449-f929-54ae-9eb6-a001f6d58505
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Population m'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: eb6e515f-cd1d-5f3f-81c2-82f022ed5270
+		summarizeBy: none
+		sourceColumn: Population m
+
+		annotation SummarizationSetBy = User
+
+	column 'Life years state'
+		dataType: string
+		lineageTag: bdcbb9cb-556a-5fb1-ab55-04d18798bb8e
+		summarizeBy: none
+		sourceColumn: Life years state
+
+		annotation SummarizationSetBy = User
+
+	column 'Life years lost'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 0d91bd97-08ef-5aa0-a507-340c885cc87f
+		summarizeBy: none
+		sourceColumn: Life years lost
+
+		annotation SummarizationSetBy = User
+
+	column Stations
+		dataType: int64
+		formatString: 0
+		lineageTag: 13c421bd-10d3-5cb0-929d-52b8ccf97c53
+		summarizeBy: none
+		sourceColumn: Stations
+
+		annotation SummarizationSetBy = User
+
+	column 'Days measured'
+		dataType: int64
+		formatString: 0
+		lineageTag: 01d7091d-3a12-5b26-9f3c-8058ac914131
+		summarizeBy: none
+		sourceColumn: Days measured
+
+		annotation SummarizationSetBy = User
+
+	column 'First day'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 73b7e1de-c25d-5e4a-a2ba-ee7eea621ae3
+		summarizeBy: none
+		sourceColumn: First day
+
+		annotation SummarizationSetBy = User
+
+	column 'Last day'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 3d634659-a5dd-5f7e-81eb-2103380ecea0
+		summarizeBy: none
+		sourceColumn: Last day
+
+		annotation SummarizationSetBy = User
+
+	column 'Weather model R2'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d0d8ea99-2434-5344-ba3e-287e149cee14
+		summarizeBy: none
+		sourceColumn: Weather model R2
+
+		annotation SummarizationSetBy = User
+
+	column 'Weather model error'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e847ab50-21c5-5ca7-ae61-57482891d212
+		summarizeBy: none
+		sourceColumn: Weather model error
+
+		annotation SummarizationSetBy = User
+
+	column Limit
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7546623b-44ce-52ad-8288-cc8356e1f894
+		summarizeBy: none
+		sourceColumn: Limit
+
+		annotation SummarizationSetBy = User
+
+	column 'Main particle'
+		dataType: string
+		lineageTag: 02c15886-f751-5b9a-8d62-5b1644625945
+		summarizeBy: none
+		sourceColumn: Main particle
+
+		annotation SummarizationSetBy = User
+
+	partition City = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"dZHLTsMwEEX3/Qp/wI3lV5JmSys2pYCgEuuBuMRqEiPHWfTvGSiiBYTkhT3yHJ87XoV8xF1qfcJ9fJt7yiGOYsBN2Htx9JQmMWXK/rLQxynjMX9enbCm4yQGT9OcfIvrkKYsWjrihr42T55y55MYYut78WB+FXxKMTF+CBlbCqN4o5TDS+8Xa993ARq6knWD29VOxL04FZfSwFWwlbYwSteF0rx4a6pC68IqKLm0sFbWqBTut0aWi+08PFOAgTbSOX6so0RTlxPByCW4ybpS/curDYyRrKM+gFotNrE/UCZYOFlyKs575cdX6vmsUcPqcnmiaVWo8pedg7FSnWmrzo8j6znurkrsaAi9uKV2huYQDWdx9ZdbUxj7k2ZK6IZn8k07icxpRsnD4rQbSiPLHohxFbTj2anq36yOUU7aC7sYeHg5Jg/uluqPIDfUynwAm0Ix6CzIb7EgjGbe91+8Aw=="
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"City", type text}, {"Order", Int64.Type}, {"Population m", type number}, {"Life years state", type text}, {"Life years lost", type number}, {"Stations", Int64.Type}, {"Days measured", Int64.Type}, {"First day", type date}, {"Last day", type date}, {"Weather model R2", type number}, {"Weather model error", type number}, {"Limit", Int64.Type}, {"Main particle", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

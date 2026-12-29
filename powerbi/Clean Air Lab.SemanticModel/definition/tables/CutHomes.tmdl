@@ -1,0 +1,29 @@
+table CutHomes
+	lineageTag: 1df1b5f2-debf-5688-982d-bf61eb31dec9
+
+
+	column 'Homes cut'
+		dataType: double
+		formatString: 0%
+		lineageTag: d4b86b9d-92f2-50f7-8162-d3f546724db2
+		summarizeBy: none
+		sourceColumn: Homes cut
+
+		annotation SummarizationSetBy = User
+
+	partition CutHomes = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"88jPTS1WSC4t4TLQMwBiQyA2AmJjIDYBYlMuAA=="
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"Homes cut", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

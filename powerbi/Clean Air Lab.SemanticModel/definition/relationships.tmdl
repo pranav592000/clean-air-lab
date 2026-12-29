@@ -1,0 +1,39 @@
+relationship 4fb360f4-b3f6-528b-a13f-ec0957f6c375
+	fromColumn: Daily.Date
+	toColumn: 'Date'.Date
+
+relationship 96743fe4-4fc9-599e-b4dd-fa9d8822a6bd
+	fromColumn: Daily.City
+	toColumn: City.City
+
+relationship 029c0709-b92d-5c42-aa45-3aaae653c65b
+	fromColumn: Stations.City
+	toColumn: City.City
+
+relationship 3d7cad05-ec06-51b5-b49f-6adef1fcd455
+	fromColumn: Lockdown.City
+	toColumn: City.City
+
+relationship 1fb21636-587a-5016-afba-8126c1b873aa
+	fromColumn: Diwali.City
+	toColumn: City.City
+
+relationship b7342773-7425-5541-8973-9d8de28e30a2
+	fromColumn: Weekend.City
+	toColumn: City.City
+
+relationship 3064975b-2151-56fc-89d2-b7c66a14e46c
+	fromColumn: Warning.City
+	toColumn: City.City
+
+relationship d70a52bc-63ef-5f91-b282-ef3faeebc063
+	fromColumn: Sources.City
+	toColumn: City.City
+
+relationship dada0b00-2fbe-5699-9158-febe374d99b3
+	fromColumn: Actions.City
+	toColumn: City.City
+
+relationship 0cffbbd3-fa70-57dc-ad72-42c41e324efe
+	fromColumn: LockdownVerdict.City
+	toColumn: City.City

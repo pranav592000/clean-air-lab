@@ -1,0 +1,80 @@
+table OddEven
+	lineageTag: ad85f9b2-28f7-504f-ae07-050d1b053b51
+
+	column Year
+		dataType: string
+		lineageTag: 37ffb427-2d25-5058-8804-9b00704e4c7d
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Delhi before'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 9bb3adfb-153e-5aa0-b829-bd2e0b7cd136
+		summarizeBy: none
+		sourceColumn: Delhi before
+
+		annotation SummarizationSetBy = User
+
+	column 'Delhi during'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 41601596-7847-51ed-b2a9-0ad760661e7c
+		summarizeBy: none
+		sourceColumn: Delhi during
+
+		annotation SummarizationSetBy = User
+
+	column 'Neighbours before'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: eb0011c7-bbba-5539-8865-26c0278705f0
+		summarizeBy: none
+		sourceColumn: Neighbours before
+
+		annotation SummarizationSetBy = User
+
+	column 'Neighbours during'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: bf620fe8-2c13-589b-b504-2234b7b3b609
+		summarizeBy: none
+		sourceColumn: Neighbours during
+
+		annotation SummarizationSetBy = User
+
+	column 'Delhi vs neighbours'
+		dataType: double
+		formatString: 0%
+		lineageTag: 030ddbcb-42dd-50e7-942a-1c6c271ad798
+		summarizeBy: none
+		sourceColumn: Delhi vs neighbours
+
+		annotation SummarizationSetBy = User
+
+	column Scheme
+		dataType: string
+		lineageTag: d336b659-4e8d-52e4-9117-96091f9a1a68
+		summarizeBy: none
+		sourceColumn: Scheme
+
+		annotation SummarizationSetBy = User
+
+	partition OddEven = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"XZHNUgIwDITvPgUPEDPNT9vk7lkPnjyqVGBGYQZGn98tIgPc0jZfNrt9Ga97ehif683ibXzs9uN0WH7vN9sVPY7Nav22+94f/p8vbk49f8DPYbE9P9Hz+3p8jTstEmSqLD2MrBYWiYpCuEs4iuRamlPh0pUed4vDGcw/0BwTmqO/NTJTFIkJIdxMne5Baun0tFzej5+xXUwSuBYyEfaKZpfCkZhvJdh1zsnkzFqnrkReCauQSmWtqiANfSVJ1bhGCm6wemifpJd2TU4FY/EppR27A0xhSVfSqBzdp1URu/aqRtiKXabXLpyl9aNkBLIx66ywMa3Wm10dArBiULLeuHsNgIitBCRbMrI57XpDVpBwiYCOv6AmjbQat1IwIh3x9mM+JvWaRB8CRRr4F8SjTUlqsEYguezsreVxWeR0Qf4C"
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"Year", type text}, {"Delhi before", type number}, {"Delhi during", type number}, {"Neighbours before", type number}, {"Neighbours during", type number}, {"Delhi vs neighbours", type number}, {"Scheme", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,40 @@
+City,Source,Share,Source order
+Delhi,Vehicles,0.0697,0
+Delhi,Industry and kilns,0.0806,1
+Delhi,Dust,0.0853,2
+Delhi,Waste and crop burning,0.017,3
+Delhi,Homes and generators,0.0279,4
+Delhi,Outside the city,0.69,7
+Delhi,Other local,0.0294,6
+Mumbai,Vehicles,0.1642,0
+Mumbai,Industry and kilns,0.1732,1
+Mumbai,Dust,0.1261,2
+Mumbai,Waste and crop burning,0.038,3
+Mumbai,Homes and generators,0.0511,4
+Mumbai,Sea salt,0.1211,5
+Mumbai,Outside the city,0.3263,7
+Kolkata,Vehicles,0.1349,0
+Kolkata,Industry and kilns,0.2428,1
+Kolkata,Dust,0.1249,2
+Kolkata,Waste and crop burning,0.1279,3
+Kolkata,Homes and generators,0.1798,4
+Kolkata,Outside the city,0.1898,7
+Chennai,Vehicles,0.2457,0
+Chennai,Industry and kilns,0.1595,1
+Chennai,Dust,0.2357,2
+Chennai,Waste and crop burning,0.1555,3
+Chennai,Homes and generators,0.0522,4
+Chennai,Sea salt,0.0181,5
+Chennai,Outside the city,0.1334,7
+Bengaluru,Vehicles,0.2661,0
+Bengaluru,Industry and kilns,0.0462,1
+Bengaluru,Dust,0.2309,2
+Bengaluru,Waste and crop burning,0.1616,3
+Bengaluru,Homes and generators,0.1386,4
+Bengaluru,Outside the city,0.1566,7
+Coimbatore,Vehicles,0.1839,0
+Coimbatore,Industry and kilns,0.1216,1
+Coimbatore,Dust,0.1377,2
+Coimbatore,Waste and crop burning,0.1417,3
+Coimbatore,Homes and generators,0.0884,4
+Coimbatore,Outside the city,0.3266,7

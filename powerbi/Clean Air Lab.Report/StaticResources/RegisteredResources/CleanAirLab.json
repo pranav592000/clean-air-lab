@@ -1,0 +1,36 @@
+{
+  "name": "Clean Air Lab",
+  "dataColors": [
+    "#E4572E",
+    "#1B8A8F",
+    "#A9B8BB",
+    "#F2B134",
+    "#0B3C49",
+    "#7FB7BE",
+    "#8E1B1B",
+    "#A3CF62"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#12262B",
+  "tableAccent": "#1B8A8F",
+  "good": "#3BA55D",
+  "neutral": "#F2B134",
+  "bad": "#E4572E",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#12262B"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#12262B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#12262B"
+    }
+  }
+}

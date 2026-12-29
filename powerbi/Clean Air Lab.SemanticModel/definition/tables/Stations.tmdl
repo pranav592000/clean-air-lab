@@ -1,0 +1,62 @@
+table Stations
+	lineageTag: 851e5dc4-8614-5ea7-8b1e-d08b56c864b1
+
+	column City
+		dataType: string
+		lineageTag: bf588a8a-6985-5fe5-81e6-1d5157e7be30
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column Station
+		dataType: string
+		lineageTag: dda7a287-8b38-5712-8d78-6774c36a6d03
+		summarizeBy: none
+		sourceColumn: Station
+
+		annotation SummarizationSetBy = User
+
+	column 'Average AQI'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 3d98ef86-95ee-589c-9c80-5bf2958f6399
+		summarizeBy: none
+		sourceColumn: Average AQI
+
+		annotation SummarizationSetBy = User
+
+	column Days
+		dataType: int64
+		formatString: 0
+		lineageTag: 3865a6af-295c-5bc2-8b11-45ebc146354f
+		summarizeBy: none
+		sourceColumn: Days
+
+		annotation SummarizationSetBy = User
+
+	column 'Unhealthy share'
+		dataType: double
+		formatString: 0%
+		lineageTag: ddced22a-045f-5823-935b-64ef41485a05
+		summarizeBy: none
+		sourceColumn: Unhealthy share
+
+		annotation SummarizationSetBy = User
+
+	partition Stations = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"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"
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"City", type text}, {"Station", type text}, {"Average AQI", type number}, {"Days", Int64.Type}, {"Unhealthy share", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

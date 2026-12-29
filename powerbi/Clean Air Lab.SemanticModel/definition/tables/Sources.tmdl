@@ -1,0 +1,55 @@
+table Sources
+	lineageTag: ba6791c6-6fc2-56de-8671-e424f7fa29eb
+
+	column City
+		dataType: string
+		lineageTag: 01b92ea7-592b-5c1f-a135-3d1b3eb967b7
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column Source
+		dataType: string
+		lineageTag: 5473a864-0140-5260-a32c-9ab819940303
+		summarizeBy: none
+		sourceColumn: Source
+		sortByColumn: 'Source order'
+
+		annotation SummarizationSetBy = User
+
+	column Share
+		dataType: double
+		formatString: 0%
+		lineageTag: 92a81ff2-b436-5e69-a832-6c7f15c17b71
+		summarizeBy: none
+		sourceColumn: Share
+
+		annotation SummarizationSetBy = User
+
+	column 'Source order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 452c59a0-8f16-5808-8e3a-bea1006096e7
+		summarizeBy: none
+		sourceColumn: Source order
+
+		annotation SummarizationSetBy = User
+
+	partition Sources = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"dZTLboMwEEX3+Qo+wIrwE7NtsmhVVV1EatcusQKKYyoDi/x9x9TmIdnLzD1DdHQHTt34RJd+co1Gl1Y5HX4Uvbtqdzhr03boS7ddY/SAymMp6gqVYf5mr9Mwumeh7LW4d8bOhCwFwoE4Qz7POEUkzL7VMOp5pXH9b/EzOdvZm6dwhWiAXvuHHmbopq12auzd/HBS1YgF5nMah+6qi7HVReM9yqOoURVTGLvC9I0y82LNkDh8TI8ftRPCghEQCkHSCFeUgFFAghImAoNSGOadqASnQOWkOMYgFaCLVsWgzP9/QMBjkNClRFAQfu/NXY1qp0VZDVoxSXoRRiR4RWYRg02yTLNm2FdBFy7jhqtaglukEg5YAlEdTq22dl8NYdzfWkzS3fCag0NkggOhsEmWad6Bcw4Okcv2Qwg4RGpTUImlLygmKTtKGdi9aHtTZnLTzk/ACZWbLP0+MeGvb6UWx9L3tM7zlgILsFzJXFdUCvBcuZQPF8K31Xdwk7Cnd0cnqT+6TZjujGD/hdhg8fRoNde2BnknNn8sNmiuPCmZL28F0++Rt/oD"
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"City", type text}, {"Source", type text}, {"Share", type number}, {"Source order", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

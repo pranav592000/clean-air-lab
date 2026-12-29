@@ -1,0 +1,86 @@
+table Actions
+	lineageTag: 21d1d539-57ae-5037-b763-94a64d88f24f
+
+	column City
+		dataType: string
+		lineageTag: 6c6658b0-d08d-56a3-9a9f-05d8924bf489
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column Rank
+		dataType: int64
+		formatString: 0
+		lineageTag: d2e26914-7953-534b-98d1-e49c2847304b
+		summarizeBy: none
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = User
+
+	column Source
+		dataType: string
+		lineageTag: 5d25f3b2-19e9-5a38-828a-3c53cc90ef77
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = User
+
+	column Share
+		dataType: double
+		formatString: 0%
+		lineageTag: d082f949-c8fb-587c-b0a1-99099616ab35
+		summarizeBy: none
+		sourceColumn: Share
+
+		annotation SummarizationSetBy = User
+
+	column 'Gain from a 30% cut'
+		dataType: double
+		formatString: 0%
+		lineageTag: 391a2e6b-cee8-51c4-9038-47c8b9f01b06
+		summarizeBy: none
+		sourceColumn: Gain from a 30% cut
+
+		annotation SummarizationSetBy = User
+
+	column Action
+		dataType: string
+		lineageTag: 6c479efd-b353-56b0-b85c-54d174a09de9
+		summarizeBy: none
+		sourceColumn: Action
+
+		annotation SummarizationSetBy = User
+
+	column Why
+		dataType: string
+		lineageTag: f4e0204d-505d-5075-a33c-720f39ffe55a
+		summarizeBy: none
+		sourceColumn: Why
+
+		annotation SummarizationSetBy = User
+
+	column 'Cost guide'
+		dataType: string
+		lineageTag: 506a22ce-89d0-5fa1-8714-579d6b87fcdc
+		summarizeBy: none
+		sourceColumn: Cost guide
+
+		annotation SummarizationSetBy = User
+
+	partition Actions = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"5Vldb9s2FH3vryAMFEsBppCoL7tvWRpsxZasSIrlmZZoizBFaiSVwn3cv9rf2S/ZvaRUu0OcdysvMSwxl/ece+7hh6+l39N7rnf0wQy2FvSh5VbQX7jUZGNNRzjJkrekHjy9qr00mj62e3ptnCfbQTbizUehWklT+sfgHXwnvhWkxqDJ+3IFf1hS0cXV1gpBjBakV1wTrpvwZT00W+HJV+lbooXctmvIQeotaaTzVtbeUVKbJxGe7aTS8L03X4UNYbwLgdaD1fB+Qb+00hGH6ZOa6588WQtiBa9bAYP2MHZP7KAwQ+6J86aH//ff8yVKdtLTxbUxtpGaB6xEG0/EX4PsO6H9YgTL6MfBecCWLIsMP1hR0sXDVyF60iFx1vDG4ZwdzC61gKz5kwiPiQDIMXGhNwYYjwhDLutBqgaxOumFW9DFo7E7F2KqPTAGQ7l1gjQwPbn4fJsm72hkj8f0AanYbETtcfDnW/a+IBfXNzeP7xb0Crj15N+//8mI4ruW9MCiw5RxvjHP8LAz2rcj0ox+0jiZ3YeMYwkQd1IG3Dmjt5A9kXGU5IoMWkJhvCFb7oixRChIB2qJFGOM2miAC1jh2S5GxNHf5PbyG9+SjcRi0y8395+I5cDC9zdxKAR1/CnkDAoCUiAYVyqEPspiMwgF8KRHXFv8rxbkBSTWoNzLyJF8EnRxC9/hcW/lE8xGXC80VoCSBp4IjUW0YjuooIdJADn9U7SyViKQUa6qQEayoot7AcqEmhrVgIiFgyzWgxsL7u1Q70DCznPrMa1QOhTgRgmBrKEy7QANAogavgcFBCI60whFSZj88u76nhKWMPYBegZ7IYYdewHngmaF0NrDu6gBVH8of/V2QW8uYRTIBSQEqCFXPikjxUKw94zU1kATYeuMgAv6q+lGFFuhgXJvbADPKmzyJFnm9GHoewOVrY3ZIbpRAFiV4BxA5EYqFaPYkaiRpEPQSIoVSvI1NGto9ygH4bzsgiSOZ5gKH6dw2GcdZg9cauQ2lpzegc+MwkHJEAglyAXGfTdiLOkjdyCBIFJr+slYEF4aKpwUKV3coHf1qIz4+gMUSgZhKVR6cI3adD1MGpQHwzcQFxC53mhoXuAYRB7a+3dT8yjdJ+kkwAVtGBw5KFADmBhaGPhXvYPGRl7AWzhxgjvQIr0zB5qw6wJQsjGDbt7cDt2an7DljJXBtVZQutk48wiYPW9YaZUxhFy8Nr8aacmODSst80BGvspmaFgj4nxao1NWpog2q5ZzW6NHqKfNuUgD9BR2KWdrziPIl9w5WwaUaX4u7vybUTvuOdjzs24F26qAqIKP12VXEzHsuXUrXa4CLUU5o3VrQpydauK0GlFnq/Nt4gnlDxvnNMvD3jFPihmuQxPk4rRxpePmOVuenXOVh+U1FjGrirktr9et0Dpsoo9Ey/IinAWqrJqhaCfI3284WDbCxVuceZb3xB1HWqyK4E7Va1uEJ2LyF5yrKCI5ZXkuzjWhKp7dWmRZHvDMZ2Mx4S1Pnw4Yi6eD6nw3Fj8LveVqsMP/XLqMhz7cO83PpQ+gj3w6WcW7yGxuPn1Am71gSGUabqTzZXEuhnTAlT9rSUUZEc3o55MD5JN3Fmm2jLChnjNwpfLEDyh5Gb0XDnWvbHNhZLfGuoiTl9Oh/mjcs1mKD5jZDwfgZRZMuyjYHM8SB9QvGXcef1vJ2dkY9xGwwy1zVkUY6ezW3yO4xYmjEouLb1YWr9fNTu+zl8twtmDAztmuaP8B"
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"City", type text}, {"Rank", Int64.Type}, {"Source", type text}, {"Share", type number}, {"Gain from a 30% cut", type number}, {"Action", type text}, {"Why", type text}, {"Cost guide", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

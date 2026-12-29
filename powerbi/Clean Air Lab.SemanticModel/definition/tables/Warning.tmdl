@@ -1,0 +1,117 @@
+table Warning
+	lineageTag: eaec293c-661f-5e5b-ba97-a4c67973f67b
+
+	column City
+		dataType: string
+		lineageTag: c1fe1840-3815-55b2-8187-07b45027910e
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column 'Days ahead'
+		dataType: int64
+		formatString: 0
+		lineageTag: 326b025d-c329-599a-b915-38889c75d955
+		summarizeBy: none
+		sourceColumn: Days ahead
+
+		annotation SummarizationSetBy = User
+
+	column 'Alert level'
+		dataType: int64
+		formatString: 0
+		lineageTag: d67e3721-251f-58ae-ab9b-3018149af1ca
+		summarizeBy: none
+		sourceColumn: Alert level
+
+		annotation SummarizationSetBy = User
+
+	column 'Test days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 801b5e84-2b18-56a2-a422-2135f97c86e8
+		summarizeBy: none
+		sourceColumn: Test days
+
+		annotation SummarizationSetBy = User
+
+	column 'Model error'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b69bd4b4-e072-51bd-b46c-5dfcbcf96c60
+		summarizeBy: none
+		sourceColumn: Model error
+
+		annotation SummarizationSetBy = User
+
+	column 'No-change error'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 17c69ad7-f648-5ab0-97fd-33b6c0cfec94
+		summarizeBy: none
+		sourceColumn: No-change error
+
+		annotation SummarizationSetBy = User
+
+	column 'Bad days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f17d869-4415-5f00-979f-55e76dccb72a
+		summarizeBy: none
+		sourceColumn: Bad days
+
+		annotation SummarizationSetBy = User
+
+	column 'Bad days caught'
+		dataType: double
+		formatString: 0%
+		lineageTag: 7d262e53-0813-571f-8d5c-8a90dcb2c5a7
+		summarizeBy: none
+		sourceColumn: Bad days caught
+
+		annotation SummarizationSetBy = User
+
+	column 'Alerts correct'
+		dataType: double
+		formatString: 0%
+		lineageTag: 7f1ace1d-f281-520f-abcc-502ab5e05a18
+		summarizeBy: none
+		sourceColumn: Alerts correct
+
+		annotation SummarizationSetBy = User
+
+	column 'New episodes'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bdad40f-75d3-5947-b303-cffdf5ec8eb5
+		summarizeBy: none
+		sourceColumn: New episodes
+
+		annotation SummarizationSetBy = User
+
+	column 'New episodes caught'
+		dataType: double
+		formatString: 0%
+		lineageTag: 144d1fc3-7b6f-5e86-ab2f-ebb2305f1cee
+		summarizeBy: none
+		sourceColumn: New episodes caught
+
+		annotation SummarizationSetBy = User
+
+	partition Warning = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"VZFLctswDIb3OoUOgHIIEOBj2Ti7TrLqBVSbY3uiWh1Zbie3L0BbibIhwSG+/8djd17e4Xl4v/bDqQ4H+D7WeenH+reO8LNel/6gf/AyHerY13meZnidvu1Pw+VYH++n4XBPWoN+P9yOp+Uupa9pnut+gdf6r69/zleVun55PPK75zqezoAQvAckFiBxgT0DFZc4ZX1n8C6TRLtyEmDUiEN5sGFlNShO9GJx6DEoWjQzComhPkeIJsK+YPdy+/1rMGNcjRGdfiS7UQMQ/fCuINnpA4jZhkK0smFlNYguo7HZefxgc/NFSZCbb/DU/ZjGt2EZvhizKyQEKE4iReAQzJJCa7xw0YYMJ/rEN97EjlNEoOhINJMDtorJPFPJGbLpRU/c7U71ctm2ra7kCutUMbggRedPli0STSVFYUisEQbBD3x1D8U6RuEEpJbZk+ItO7Ul2VCtCp9S7J7q5TiMt/m27T27qEXrpXOOKpLuC7OZJ8kMrQqMuuxPfDt3cjFEshEKmbu3jZORrQfdiLfQS0rdbjrr3pZpro8KWNO0bUIlrf0QddTcBAy3BbRhYPC8pe8FsKknRwlVpTjkTHfasxjvixYTWkQ5dv8B"
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"City", type text}, {"Days ahead", Int64.Type}, {"Alert level", Int64.Type}, {"Test days", Int64.Type}, {"Model error", type number}, {"No-change error", type number}, {"Bad days", Int64.Type}, {"Bad days caught", type number}, {"Alerts correct", type number}, {"New episodes", Int64.Type}, {"New episodes caught", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

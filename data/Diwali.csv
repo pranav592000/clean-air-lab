@@ -1,0 +1,52 @@
+City,Year,Diwali,AQI before,AQI after,Raw change,Extra change,Delhi rule,Ban
+Delhi,2017,2017-10-19,215.8806,255.5563,0.1838,-0.0656,Sale banned,Ban year
+Delhi,2018,2018-11-07,329.3864,366.6068,0.113,-0.2939,"Limited hours, green crackers",Other year
+Delhi,2019,2019-10-27,310.2978,353.1965,0.1382,0.0745,Green crackers only,Other year
+Delhi,2020,2020-11-14,361.4176,463.2464,0.2817,0.316,Complete ban,Ban year
+Delhi,2021,2021-11-04,334.1643,471.0362,0.4096,-0.0089,Complete ban,Ban year
+Delhi,2022,2022-10-24,276.2212,320.1792,0.1591,0.1746,Complete ban,Ban year
+Delhi,2023,2023-11-12,219.6305,323.5148,0.473,0.2703,Complete ban,Ban year
+Delhi,2024,2024-10-31,314.6587,359.4048,0.1422,0.0801,Complete ban,Ban year
+Delhi,2025,2025-10-20,315.9677,362.1094,0.146,0.0948,"Green crackers, limited hours",Other year
+Delhi,2026,2026-11-08,396.0727,381.3121,-0.0373,-0.0611,"Green crackers, limited hours",Other year
+Mumbai,2018,2018-11-07,102.5037,199.8392,0.9496,0.4216,City rules vary,Other year
+Mumbai,2019,2019-10-27,74.461,97.3082,0.3068,-0.1283,City rules vary,Other year
+Mumbai,2020,2020-11-14,156.1138,144.5038,-0.0744,-0.1623,City rules vary,Other year
+Mumbai,2021,2021-11-04,178.5137,216.1043,0.2106,0.2916,City rules vary,Other year
+Mumbai,2022,2022-10-24,132.3006,210.3113,0.5896,0.5248,City rules vary,Other year
+Mumbai,2023,2023-11-12,127.7135,195.7659,0.5329,0.4123,City rules vary,Other year
+Mumbai,2024,2024-10-31,137.5415,178.9111,0.3008,-0.223,City rules vary,Other year
+Mumbai,2025,2025-10-20,176.2659,219.2142,0.2437,0.4036,City rules vary,Other year
+Mumbai,2026,2026-11-08,124.1942,176.1432,0.4183,0.5247,City rules vary,Other year
+Kolkata,2017,2017-10-19,35.8424,94.4142,1.6341,4.4799,City rules vary,Other year
+Kolkata,2018,2018-11-07,172.3708,322.1981,0.8692,-0.036,City rules vary,Other year
+Kolkata,2019,2019-10-27,89.4368,163.2218,0.825,-0.3491,City rules vary,Other year
+Kolkata,2020,2020-11-14,127.016,191.7553,0.5097,0.0669,City rules vary,Other year
+Kolkata,2021,2021-11-04,177.5443,220.6705,0.2429,-0.2188,City rules vary,Other year
+Kolkata,2022,2022-10-24,85.2532,42.0017,-0.5073,-0.367,City rules vary,Other year
+Kolkata,2023,2023-11-12,279.3865,227.6617,-0.1851,0.1101,City rules vary,Other year
+Kolkata,2024,2024-10-31,66.6637,117.204,0.7581,0.9252,City rules vary,Other year
+Kolkata,2025,2025-10-20,100.1572,179.9203,0.7964,0.9042,City rules vary,Other year
+Kolkata,2026,2026-11-08,169.7083,164.0987,-0.0331,-0.0994,City rules vary,Other year
+Chennai,2017,2017-10-18,143.8563,382.5647,1.6594,0.6565,City rules vary,Other year
+Chennai,2018,2018-11-06,63.551,125.2001,0.9701,0.0417,City rules vary,Other year
+Chennai,2019,2019-10-27,193.8413,139.5926,-0.2799,-0.2046,City rules vary,Other year
+Chennai,2020,2020-11-14,54.3788,107.3229,0.9736,1.1706,City rules vary,Other year
+Chennai,2021,2021-11-04,64.4825,156.3952,1.4254,1.0435,City rules vary,Other year
+Chennai,2022,2022-10-24,156.8523,250.3588,0.5961,0.1003,City rules vary,Other year
+Chennai,2023,2023-11-12,147.8034,264.5611,0.79,0.6999,City rules vary,Other year
+Chennai,2024,2024-10-31,169.4014,145.1983,-0.1429,0.0592,City rules vary,Other year
+Chennai,2025,2025-10-20,96.0592,158.7157,0.6523,0.6733,City rules vary,Other year
+Chennai,2026,2026-11-08,111.0309,234.6354,1.1132,1.088,City rules vary,Other year
+Bengaluru,2017,2017-10-18,54.4554,84.6848,0.5551,0.258,City rules vary,Other year
+Bengaluru,2018,2018-11-06,67.3156,85.9779,0.2772,-0.1193,City rules vary,Other year
+Bengaluru,2019,2019-10-27,49.3482,87.8784,0.7808,0.6141,City rules vary,Other year
+Bengaluru,2020,2020-11-14,51.096,58.2458,0.1399,0.1336,City rules vary,Other year
+Bengaluru,2021,2021-11-04,57.1313,59.7511,0.0459,-0.112,City rules vary,Other year
+Bengaluru,2022,2022-10-24,99.4987,142.2681,0.4298,-0.0862,City rules vary,Other year
+Bengaluru,2023,2023-11-12,88.7065,137.1233,0.5458,0.188,City rules vary,Other year
+Bengaluru,2024,2024-10-31,115.6953,138.1657,0.1942,0.3138,City rules vary,Other year
+Bengaluru,2025,2025-10-20,52.6526,99.3619,0.8871,0.9929,City rules vary,Other year
+Bengaluru,2026,2026-11-08,63.8491,133.7047,1.0941,0.5462,City rules vary,Other year
+Coimbatore,2021,2021-11-04,172.1381,169.0084,-0.0182,-0.271,City rules vary,Other year
+Coimbatore,2024,2024-10-31,92.1312,81.4997,-0.1154,-0.5037,City rules vary,Other year

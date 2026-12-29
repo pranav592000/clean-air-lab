@@ -1,0 +1,54 @@
+table Weekend
+	lineageTag: 3aa810e3-b90b-56e9-acb2-eeaf8108c155
+
+	column City
+		dataType: string
+		lineageTag: 6f186e07-5b46-5d82-a2bd-cca009fd07b9
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column 'Sunday effect'
+		dataType: double
+		formatString: 0%
+		lineageTag: 67f2dd89-7d5e-53a0-9776-d43a42b2b5b0
+		summarizeBy: none
+		sourceColumn: Sunday effect
+
+		annotation SummarizationSetBy = User
+
+	column Low
+		dataType: double
+		formatString: 0%
+		lineageTag: b38f1299-6e55-500f-a49b-b43cc9462875
+		summarizeBy: none
+		sourceColumn: Low
+
+		annotation SummarizationSetBy = User
+
+	column High
+		dataType: double
+		formatString: 0%
+		lineageTag: 46d06537-f33a-5069-a35d-9e89030222b0
+		summarizeBy: none
+		sourceColumn: High
+
+		annotation SummarizationSetBy = User
+
+	partition Weekend = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"LY1BDsIgEEX3nMIDoJkp0ilb68JEXXkCVNoSKyQNxPT2tkxXL+HPe7Q+zfKRw9vOO9d17pXkLf7kxfeDOLtx8HIPB0B1LFRQyQWgSNzz92l5BeK10riuCFpc4/ixybJcI8uaWDaiHVwIm61VU0ikuGJInFzo7ZinzBdAhbU2WwhFG/3yf4qTW59QUYlgU3HEQCP+"
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"City", type text}, {"Sunday effect", type number}, {"Low", type number}, {"High", type number}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,105 @@
+City,Station,Average AQI,Days,Unhealthy share
+Bengaluru,BTM Layout,76.497,438,0.209
+Bengaluru,Bapuji Nagar,77.294,630,0.267
+Bengaluru,City Railway Station,95.445,380,0.228
+Bengaluru,Hebbal,68.54,693,0.203
+Bengaluru,Hombegowda Nagar,64.809,695,0.165
+Bengaluru,Jayanagar 5th Block,74.93,678,0.233
+Bengaluru,Jigani,85.721,466,0.275
+Bengaluru,Kasturi Nagar,76.3,285,0.121
+Bengaluru,Peenya,76.811,540,0.136
+Bengaluru,RVCE-Mailasandra,100.83,380,0.461
+Bengaluru,Sanegurava Halli,47.441,345,0.011
+Bengaluru,Shivapura Peenya,75.871,465,0.203
+Bengaluru,Silk Board,109.549,631,0.592
+Chennai,Alandur Bus Depot,79.564,266,0.159
+Chennai,Arumbakkam,97.809,597,0.384
+Chennai,Kodungaiyur,76.361,665,0.187
+Chennai,Manali Village,75.945,659,0.19
+Chennai,Manali,78.631,549,0.211
+Chennai,Perungudi,88.713,681,0.307
+Chennai,Royapuram,64.281,634,0.092
+Chennai,Velachery Res. Area,79.555,605,0.175
+Coimbatore,PSG College of Arts and Science,79.376,422,0.238
+Coimbatore,SIDCO Kurichi,59.886,550,0.068
+Delhi,Alipur,199.925,690,0.794
+Delhi,Anand Vihar,233.556,692,0.874
+Delhi,Ashok Vihar,205.419,717,0.819
+Delhi,Aya Nagar,167.945,665,0.729
+Delhi,Bawana,216.904,713,0.811
+Delhi,Burari Crossing,190.019,646,0.752
+Delhi,CRRI Mathura Road,191.535,695,0.794
+Delhi,Cantonment Area,116.451,264,0.527
+Delhi,Chandni Chowk,197.981,650,0.782
+Delhi,Commonwealth Sports Complex,153.874,269,0.696
+Delhi,DTU,184.481,719,0.735
+Delhi,Dr. Karni Singh Shooting Range,184.236,709,0.732
+Delhi,Dwarka-Sector 8,212.885,715,0.858
+Delhi,IGI Airport (T3),176.64,615,0.815
+Delhi,IGNOU Maidan Garhi,138.057,271,0.646
+Delhi,IHBAS,162.311,696,0.698
+Delhi,IIT Delhi,191.971,350,0.872
+Delhi,IMD Lodhi Road,167.386,623,0.785
+Delhi,ITO,186.775,679,0.712
+Delhi,JNU,138.498,275,0.644
+Delhi,Jahangirpuri,233.643,715,0.922
+Delhi,Jawaharlal Nehru Stadium,188.225,699,0.777
+Delhi,Lodhi Road,171.864,365,0.696
+Delhi,Major Dhyan Chand National Stadium,175.828,717,0.729
+Delhi,Mandir Marg,180.718,693,0.767
+Delhi,Mundka,233.123,716,0.901
+Delhi,NSIT Dwarka,170.185,682,0.747
+Delhi,NSUT Jaffarpur,157.948,269,0.695
+Delhi,Najafgarh,166.219,700,0.71
+Delhi,Narela,202.636,722,0.802
+Delhi,Nehru Nagar,206.294,725,0.818
+Delhi,North Campus,191.826,662,0.806
+Delhi,Okhla Phase-2,200.43,712,0.819
+Delhi,Patparganj,204.175,708,0.825
+Delhi,Punjabi Bagh,203.611,686,0.813
+Delhi,Pusa (DPCC),194.127,711,0.829
+Delhi,Pusa (IITM),178.543,623,0.724
+Delhi,R K Puram,203.852,698,0.796
+Delhi,Rohini,217.405,724,0.85
+Delhi,Shadipur,187.185,707,0.745
+Delhi,Sirifort,205.351,724,0.818
+Delhi,Sonia Vihar,196.329,712,0.822
+Delhi,Sri Aurobindo Marg,157.528,698,0.699
+Delhi,Talkatora Garden,136.965,257,0.573
+Delhi,Vivek Vihar,207.757,701,0.804
+Delhi,Wazirpur,239.623,710,0.951
+Kolkata,Ballygunge,103.304,623,0.384
+Kolkata,Bidhannagar,83.95,713,0.273
+Kolkata,Fort William,93.905,592,0.378
+Kolkata,Jadavpur,109.039,727,0.399
+Kolkata,Rabindra Bharati University,102.409,716,0.382
+Kolkata,Rabindra Sarobar,72.709,721,0.263
+Kolkata,Victoria,113.391,681,0.405
+Mumbai,Bandra Kurla Complex (IITM),102.999,441,0.402
+Mumbai,Bandra Kurla Complex (MPCB),95.238,651,0.431
+Mumbai,Borivali East (IITM),91.282,698,0.352
+Mumbai,Borivali East (MPCB),62.632,514,0.109
+Mumbai,Byculla,78.129,677,0.265
+Mumbai,Chakala-Andheri East,87.546,584,0.356
+Mumbai,Chembur,82.377,647,0.333
+Mumbai,Chhatrapati Shivaji Intl. Airport (T2),83.19,502,0.272
+Mumbai,Colaba,75.622,459,0.231
+Mumbai,Deonar,115.125,597,0.534
+Mumbai,Ghatkopar,86.558,673,0.387
+Mumbai,Kandivali East,90.671,392,0.468
+Mumbai,Kandivali West,66.783,575,0.202
+Mumbai,Kherwadi Bandra East,86.213,703,0.37
+Mumbai,Khindipada-Bhandup West,74.112,650,0.273
+Mumbai,Kurla,90.124,583,0.381
+Mumbai,Malad West,95.335,708,0.393
+Mumbai,Mazgaon,93.497,667,0.374
+Mumbai,Mindspace-Malad West,77.793,634,0.315
+Mumbai,Mulund West,66.844,566,0.226
+Mumbai,Navy Nagar-Colaba,103.463,672,0.436
+Mumbai,Powai,74.445,527,0.258
+Mumbai,Sewri,81.993,598,0.305
+Mumbai,Shivaji Nagar,97.962,652,0.413
+Mumbai,Siddharth Nagar-Worli,88.15,648,0.36
+Mumbai,Sion,89.699,545,0.339
+Mumbai,Vile Parle West,96.396,376,0.448
+Mumbai,Worli,83.637,556,0.261

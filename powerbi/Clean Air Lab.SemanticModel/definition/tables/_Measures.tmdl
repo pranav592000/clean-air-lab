@@ -1,0 +1,302 @@
+table _Measures
+	lineageTag: e581ba62-8902-5d06-b519-e96aaa25f99d
+
+	/// Average daily AQI, corrected for which stations were reporting.
+	measure 'AQI reported' = AVERAGE ( Daily[AQI] )
+		formatString: 0
+		displayFolder: Air quality
+		lineageTag: 66acca6c-657e-5272-a13e-d9a6783893f7
+
+	/// What the weather model expected, having never seen that year.
+	measure 'AQI expected' = AVERAGE ( Daily[Expected] )
+		formatString: 0
+		displayFolder: Air quality
+		lineageTag: 4a56ef76-7129-52e2-a59b-6f92060cd0b9
+
+	/// AQI if every year had average weather.
+	measure 'AQI weather-adjusted' = AVERAGE ( Daily[Weather adjusted] )
+		formatString: 0
+		displayFolder: Air quality
+		lineageTag: 45e491e4-33dc-5523-af1e-06a9fb272705
+
+	/// Share of measured days with AQI above 100.
+	measure 'Unhealthy share' = DIVIDE ( CALCULATE ( COUNTROWS ( Daily ), Daily[AQI] > 100 ), COUNTROWS ( Daily ) )
+		formatString: 0%
+		displayFolder: Air quality
+		lineageTag: ca7f5476-4030-5058-ae37-b56f2af8d50d
+
+	/// Dec 2024 to Nov 2026.
+	measure 'Recent AQI' = CALCULATE ( [AQI reported], 'Date'[Recent] = "Yes" )
+		formatString: 0
+		displayFolder: Air quality
+		lineageTag: 036e0bbe-458d-5a30-bb94-4098456e4aff
+
+	/// Days a year with AQI above 100, Dec 2024 to Nov 2026.
+	measure 'Unhealthy days a year' = ROUND ( 365 * CALCULATE ( [Unhealthy share], 'Date'[Recent] = "Yes" ), 0 )
+		formatString: 0
+		displayFolder: Air quality
+		lineageTag: 9dc53355-9ff4-5643-afd5-978d7d3a821f
+
+	/// 2019 to 2025. Blank for Coimbatore, where 2019 starts in June.
+	measure 'Reported change' =
+			VAR a = CALCULATE ( [AQI reported], 'Date'[Year] = 2019 )
+			VAR b = CALCULATE ( [AQI reported], 'Date'[Year] = 2025 )
+			RETURN IF ( SELECTEDVALUE ( City[City] ) = "Coimbatore", BLANK (), DIVIDE ( b, a ) - 1 )
+		formatString: +0%;-0%;0%
+		displayFolder: Trend
+		lineageTag: bdb118cd-8597-5138-8fa1-251860a349c8
+
+	/// 2019 to 2025 with weather held at average.
+	measure 'Adjusted change' =
+			VAR a = CALCULATE ( [AQI weather-adjusted], 'Date'[Year] = 2019 )
+			VAR b = CALCULATE ( [AQI weather-adjusted], 'Date'[Year] = 2025 )
+			RETURN IF ( SELECTEDVALUE ( City[City] ) = "Coimbatore", BLANK (), DIVIDE ( b, a ) - 1 )
+		formatString: +0%;-0%;0%
+		displayFolder: Trend
+		lineageTag: 3df0ffce-7a1d-5a34-8139-02b49ae3c92e
+
+	measure 'Reported change label' = IF ( ISBLANK ( [Reported change] ), "No data", FORMAT ( [Reported change], "+0%;-0%;0%" ) )
+		displayFolder: Labels
+		lineageTag: 927403f0-ae5e-5e17-8a8a-1b2088d0a259
+
+	measure 'Adjusted change label' = IF ( ISBLANK ( [Adjusted change] ), "No data", FORMAT ( [Adjusted change], "+0%;-0%;0%" ) )
+		displayFolder: Labels
+		lineageTag: 23427bf9-5d2f-5609-afa7-dcb838daf876
+
+	/// Share of measured days with AQI of 100 or less, Dec 2024 to Nov 2026.
+	measure 'Healthy share' =
+			CALCULATE (
+			    VAR n = COUNTROWS ( Daily )
+			    RETURN IF ( n > 0, DIVIDE ( COUNTROWS ( FILTER ( Daily, Daily[AQI] <= 100 ) ) + 0, n ) ),
+			    'Date'[Recent] = "Yes"
+			)
+		formatString: 0%
+		displayFolder: Air quality
+		lineageTag: 8b0ec3da-8603-57fc-ba9b-84ab96096b41
+
+	/// June to September.
+	measure 'Healthy share, monsoon' = CALCULATE ( [Healthy share], KEEPFILTERS ( 'Date'[Season] = "Monsoon" ) )
+		formatString: 0%
+		displayFolder: Air quality
+		lineageTag: 6443dba0-39a4-5dd0-8ca1-1b3a37e57325
+
+	/// October to May.
+	measure 'Healthy share, other months' = CALCULATE ( [Healthy share], KEEPFILTERS ( 'Date'[Season] <> "Monsoon" ) )
+		formatString: 0%
+		displayFolder: Air quality
+		lineageTag: c6339268-5dfd-5826-8564-729de9ac268d
+
+	/// How many of the healthy days fell in June to September, Dec 2024 to Nov 2026.
+	measure 'Monsoon share of healthy days' =
+			CALCULATE (
+			    DIVIDE ( CALCULATE ( COUNTROWS ( Daily ), Daily[AQI] <= 100, 'Date'[Season] = "Monsoon" ), CALCULATE ( COUNTROWS ( Daily ), Daily[AQI] <= 100 ) ),
+			    'Date'[Recent] = "Yes"
+			)
+		formatString: 0%
+		displayFolder: Air quality
+		lineageTag: 37a2b25a-2da8-5054-9097-f73632e1c143
+
+	measure 'Monsoon headline' =
+			VAR c = SELECTEDVALUE ( City[City], "The average city" )
+			VAR w = CALCULATE ( COUNTROWS ( Daily ), Daily[AQI] <= 100, 'Date'[Month No] IN { 11, 12, 1, 2 }, 'Date'[Recent] = "Yes" ) + 0
+			RETURN "of " & c & "'s healthy days came in the four monsoon months. November to February had " & IF ( w = 0, "none", FORMAT ( w, "0" ) ) & " in two years."
+		displayFolder: Labels
+		lineageTag: 8d7b6f06-206b-5f6f-a362-f52155d59f82
+
+	/// CPCB category colour.
+	measure 'AQI colour' =
+			VAR a = [AQI reported]
+			RETURN SWITCH ( TRUE (), ISBLANK ( a ), "#FFFFFF", a <= 50, "#3BA55D", a <= 100, "#A3CF62", a <= 200, "#F7D64A", a <= 300, "#F29B38", a <= 400, "#E0483E", "#8E1B1B" )
+		displayFolder: Labels
+		lineageTag: b0827037-72e1-5c3d-9f0d-b2012a63f38b
+
+	measure 'AQI text colour' = IF ( [AQI reported] > 300 || [AQI reported] <= 50, "#FFFFFF", "#12262B" )
+		displayFolder: Labels
+		lineageTag: 074e7774-4895-5183-83f1-70fc279c51fd
+
+	measure 'Overview headline' =
+			VAR c = SELECTEDVALUE ( City[City], "The average city" )
+			VAR w = [Adjusted change]
+			RETURN c & " has unhealthy air on about " & FORMAT ( [Unhealthy days a year], "0" ) & " days a year. " & IF ( ISBLANK ( w ), "Its record is too short to say whether the air has improved since 2019.", "With the weather held steady, its AQI " & IF ( w < 0, "fell ", "rose " ) & FORMAT ( ABS ( w ), "0%" ) & " between 2019 and 2025." & IF ( SELECTEDVALUE ( City[Weather model R2] ) < 0.5, " Weather explains little of this city's AQI, so treat that as a rough guide.", "" ) )
+		displayFolder: Labels
+		lineageTag: 6e198eda-dce9-5ce4-8dd8-25500207d209
+
+	measure 'City headline' =
+			VAR c = SELECTEDVALUE ( City[City], "The average city" )
+			VAR worst = TOPN ( 1, VALUES ( Stations[Station] ), CALCULATE ( AVERAGE ( Stations[Average AQI] ) ), DESC )
+			RETURN "Worst station in " & c & " since December 2024: " & CONCATENATEX ( worst, Stations[Station] ) & ", with an average AQI of " & FORMAT ( MAX ( Stations[Average AQI] ), "0" ) & ". The cleanest averaged " & FORMAT ( MIN ( Stations[Average AQI] ), "0" ) & "."
+		displayFolder: Labels
+		lineageTag: 8bc67477-8158-5a86-9548-a44eb77a5308
+
+	/// AQI against the weather model, 25 March to 31 May 2020.
+	measure 'Gap in 2020' = CALCULATE ( AVERAGE ( Lockdown[Gap] ), Lockdown[Kind] = "Lockdown 2020" )
+		formatString: +0%;-0%;0%
+		displayFolder: Lockdown
+		lineageTag: a3e5374f-379d-5f54-b0a8-a675d39500f0
+
+	/// Same dates in years with no national lockdown.
+	measure 'Gap in other years' = CALCULATE ( AVERAGE ( Lockdown[Gap] ), Lockdown[Kind] = "Other years" )
+		formatString: +0%;-0%;0%
+		displayFolder: Lockdown
+		lineageTag: 9501879b-358c-5bbd-81e9-bc9d2f7c08ab
+
+	measure 'Lockdown headline' =
+			VAR c = SELECTEDVALUE ( City[City], "The average city" )
+			VAR g = [Gap in 2020]
+			VAR v = SELECTEDVALUE ( LockdownVerdict[Verdict] )
+			RETURN IF ( ISBLANK ( g ), c & " reported too few valid days in spring 2020 to measure the lockdown.", c & "'s AQI was " & FORMAT ( ABS ( g ), "0%" ) & " below what the weather alone would give. " & SWITCH ( v, "Clear", "No other year fell as far, on either way of measuring it.", "Likely", "That stands out on one of two ways of measuring it, so the effect is likely but not certain.", "Other years show dips as large, so this could be chance." ) )
+		displayFolder: Lockdown
+		lineageTag: 25d241c0-fbf4-5bdc-9cea-026fd16109a5
+
+	/// Delhi years with a sale or full ban.
+	measure 'Extra Diwali change, ban year' = CALCULATE ( AVERAGE ( Diwali[Extra change] ), Diwali[Ban] = "Ban year" )
+		formatString: +0%;-0%;0%
+		displayFolder: Policy
+		lineageTag: 7ea51476-488a-538a-8c86-379b1b63771d
+
+	measure 'Extra Diwali change, other year' = CALCULATE ( AVERAGE ( Diwali[Extra change] ), Diwali[Ban] = "Other year" )
+		formatString: +0%;-0%;0%
+		displayFolder: Policy
+		lineageTag: 2a1b0b99-7f32-527a-95e6-c90ca3b47b46
+
+	/// Geometric mean of the yearly changes left after weather. Needs five years.
+	measure 'Typical Diwali change' = IF ( COUNTROWS ( Diwali ) >= 5, EXP ( AVERAGEX ( Diwali, LN ( 1 + Diwali[Extra change] ) ) ) - 1 )
+		formatString: +0%;-0%;0%
+		displayFolder: Policy
+		lineageTag: 25330c9d-93e3-5b28-8420-522929db0b31
+
+	measure 'AQI under Stage IV' = AVERAGE ( GrapPath[Stage IV] )
+		formatString: 0
+		displayFolder: Policy
+		lineageTag: 789c861f-229f-5567-aad9-8d5dbb66f0a6
+
+	/// Ten past days per event with similar AQI, trend and following weather, with no Stage IV.
+	measure 'AQI on look-alike days' = AVERAGE ( GrapPath[Look-alike days] )
+		formatString: 0
+		displayFolder: Policy
+		lineageTag: 152030ce-7073-5c14-a12e-09da3b8eea19
+
+	measure 'Delhi vs neighbours, 2019' = CALCULATE ( AVERAGE ( OddEven[Delhi vs neighbours] ), OddEven[Scheme] = "Odd-even 2019" )
+		formatString: +0%;-0%;0%
+		displayFolder: Policy
+		lineageTag: 897d74f0-650c-5e18-bd8f-4cfab3d427c5
+
+	measure 'Delhi vs neighbours, other years' = CALCULATE ( AVERAGE ( OddEven[Delhi vs neighbours] ), OddEven[Scheme] = "No scheme" )
+		formatString: +0%;-0%;0%
+		displayFolder: Policy
+		lineageTag: 4575c00e-efd6-5dd4-aa05-7fe2195b918d
+
+	measure 'Station AQI' = AVERAGE ( Stations[Average AQI] )
+		formatString: 0
+		displayFolder: Air quality
+		lineageTag: b1eaf2cb-6f42-53e6-a8c0-8362448202fa
+
+	/// Share of days that crossed into bad air and were flagged the day before.
+	measure 'New episodes caught' = AVERAGE ( Warning[New episodes caught] )
+		formatString: 0%
+		displayFolder: Solutions
+		lineageTag: 41be5ddf-e1f8-5550-9e5c-5f4ec105c364
+
+	/// Sunday against Tuesday to Friday, after weather.
+	measure 'Sunday change' = AVERAGE ( Weekend[Sunday effect] )
+		formatString: +0%;-0%;0%
+		displayFolder: Air quality
+		lineageTag: 99a1580b-e853-54af-bde9-da0cd2e7c0bd
+
+	/// Share of PM2.5.
+	measure 'Source share' = SUM ( Sources[Share] )
+		formatString: 0%
+		displayFolder: Solutions
+		lineageTag: f7fe5e01-5f86-5b03-8219-5e23df982deb
+
+	measure 'Outside share' = CALCULATE ( SUM ( Sources[Share] ), Sources[Source] = "Outside the city" )
+		formatString: 0%
+		displayFolder: Solutions
+		lineageTag: c638515c-eaa7-5bb6-be68-58fa398d72c6
+
+	/// Particle cut from action inside the city.
+	measure 'Local cut' =
+			SUMX ( Sources, Sources[Share] * SWITCH ( Sources[Source],
+			    "Vehicles", SELECTEDVALUE ( CutVehicles[Vehicles cut], 0 ),
+			    "Industry and kilns", SELECTEDVALUE ( CutIndustry[Industry cut], 0 ),
+			    "Dust", SELECTEDVALUE ( CutDust[Dust cut], 0 ),
+			    "Waste and crop burning", SELECTEDVALUE ( CutBurning[Burning cut], 0 ),
+			    "Homes and generators", SELECTEDVALUE ( CutHomes[Homes cut], 0 ),
+			    0 ) )
+		formatString: 0%
+		displayFolder: Solutions
+		lineageTag: 14c3734e-049d-5fb0-9f93-8c3c46c0b220
+
+	/// City and region assumes neighbours make the same average cut.
+	measure 'Particle cut' =
+			VAR inside = [Local cut]
+			VAR outside = [Outside share]
+			VAR localShare = CALCULATE ( SUM ( Sources[Share] ), NOT Sources[Source] IN { "Outside the city", "Sea salt" } )
+			RETURN inside + IF ( SELECTEDVALUE ( Reach[Reach], "City only" ) = "City and region", outside * DIVIDE ( inside, localShare ), 0 )
+		formatString: 0%
+		displayFolder: Solutions
+		lineageTag: dff374b4-5e2f-53de-bf50-ff846ef5cf63
+
+	/// Days a year with AQI of 100 or less.
+	measure 'Healthy days now' =
+			SUMX ( VALUES ( City[City] ),
+			    VAR lim = CALCULATE ( MAX ( City[Limit] ) )
+			    VAR d = CALCULATETABLE ( Daily, 'Date'[Recent] = "Yes" )
+			    RETURN 365 * DIVIDE ( COUNTROWS ( FILTER ( d, Daily[Particles] <= lim ) ), COUNTROWS ( d ) )
+			)
+		formatString: 0
+		displayFolder: Solutions
+		lineageTag: 237c4b00-30a9-54d2-9525-f8cc916d080b
+
+	/// Same days with particles cut by the chosen amount.
+	measure 'Healthy days after' =
+			SUMX ( VALUES ( City[City] ),
+			    VAR lim = CALCULATE ( MAX ( City[Limit] ) )
+			    VAR cut = [Particle cut]
+			    VAR d = CALCULATETABLE ( Daily, 'Date'[Recent] = "Yes" )
+			    RETURN 365 * DIVIDE ( COUNTROWS ( FILTER ( d, Daily[Particles] * ( 1 - cut ) <= lim ) ), COUNTROWS ( d ) )
+			)
+		formatString: 0
+		displayFolder: Solutions
+		lineageTag: 44f0876a-7170-5332-b593-2eb5df89e6a8
+
+	measure 'Healthy days gained' = [Healthy days after] - [Healthy days now]
+		formatString: +0;-0;0
+		displayFolder: Solutions
+		lineageTag: b01f2ed4-87ac-5b9a-9ad6-b7921874ecc4
+
+	measure 'Solutions headline' =
+			VAR c = SELECTEDVALUE ( City[City], "The average city" )
+			RETURN "This plan cuts particles in " & c & " by about " & FORMAT ( [Particle cut], "0%" ) & " and adds roughly " & FORMAT ( [Healthy days gained], "0" ) & " healthy days a year. About " & FORMAT ( [Outside share], "0%" ) & " of its PM2.5 comes from outside the city."
+		displayFolder: Solutions
+		lineageTag: f5734dc2-f794-58b5-b789-e02ca6810dd6
+
+	measure 'Action headline' =
+			VAR c = SELECTEDVALUE ( City[City], "The average city" )
+			VAR a = CALCULATETABLE ( Actions, Actions[Rank] = 1 )
+			RETURN IF ( MAXX ( a, Actions[Source] ) = "Outside the city", IF ( MAXX ( a, Actions[Share] ) < 0.5, "The largest part of " & c & "'s PM2.5, " & FORMAT ( MAXX ( a, Actions[Share] ), "0%" ) & ", comes from outside the city, but most of it is still within the city's reach.", c & " can't fix this alone: " & FORMAT ( MAXX ( a, Actions[Share] ), "0%" ) & " of its PM2.5 comes from outside the city, so a shared plan with its neighbours comes first." ), "The largest source in " & c & " is " & MAXX ( a, LOWER ( Actions[Source] ) ) & ", at " & FORMAT ( MAXX ( a, Actions[Share] ), "0%" ) & " of PM2.5." )
+		displayFolder: Solutions
+		lineageTag: 9accf58e-ed5e-58af-b98d-c9e7796a01d2
+
+	measure 'Warning headline' =
+			VAR c = SELECTEDVALUE ( City[City], "The average city" )
+			VAR w = CALCULATETABLE ( Warning, Warning[Days ahead] = 1 )
+			RETURN "Tested on days it had never seen (July 2023 onwards), the next-day model caught " & FORMAT ( MAXX ( w, Warning[New episodes caught] ), "0%" ) & " of new bad-air episodes in " & c & " before they began. " & FORMAT ( MAXX ( w, Warning[Alerts correct] ), "0%" ) & " of its alerts were right."
+		displayFolder: Solutions
+		lineageTag: 28f9e358-00d6-5034-9d33-b063343f015b
+
+	column Note
+		dataType: string
+		isHidden
+		lineageTag: 489acfa5-1614-50a5-85e9-636fea6cda21
+		summarizeBy: none
+		sourceColumn: Note
+
+		annotation SummarizationSetBy = User
+
+	partition _Measures = m
+		mode: import
+		source =
+				#table(type table [Note = text], {{"Holds the measures"}})
+
+	annotation PBI_ResultType = Table

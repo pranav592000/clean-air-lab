@@ -1,0 +1,53 @@
+table LockdownVerdict
+	lineageTag: c11bc7fe-18f7-5056-a4af-f54255d4e2c6
+
+	column City
+		dataType: string
+		lineageTag: f13b7085-8420-5569-b02e-94d90a6facfb
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	column 'Gap in 2020'
+		dataType: double
+		formatString: 0%
+		lineageTag: 40284bbc-8866-5274-a44d-dd79ddd570b4
+		summarizeBy: none
+		sourceColumn: Gap in 2020
+
+		annotation SummarizationSetBy = User
+
+	column 'Lowest other year'
+		dataType: double
+		formatString: 0%
+		lineageTag: 89d9992a-b2cc-5809-9044-0e8c531cbeac
+		summarizeBy: none
+		sourceColumn: Lowest other year
+
+		annotation SummarizationSetBy = User
+
+	column Verdict
+		dataType: string
+		lineageTag: 52752cf4-1599-58a7-9051-a28d3ea21945
+		summarizeBy: none
+		sourceColumn: Verdict
+
+		annotation SummarizationSetBy = User
+
+	partition LockdownVerdict = m
+		mode: import
+		source =
+				let
+					Packed = Text.Combine({
+						"NY7LDsIgEEX3fAUfMBpKH4StNXFhdeke7URIkWmQavr3tsSuTjLn5s5tXZrhZEbuApdCCujoi+/EKVmMfEYT4Yaxd4/Ejuitg53Yl5VaIZVS0Polwi7T626yk6UqMyupoXMD+pmdyQ8mmfVclE3WRaMLuFLiY6QPBtZaDOHfoKXMFKrZGg4YnsZPccqiFk2eoWu1BVpyy4JEEQFyLwaanpb3y1/2Aw=="
+					}),
+					Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+					Rows = Csv.Document(Unpacked, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+					Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"City", type text}, {"Gap in 2020", type number}, {"Lowest other year", type number}, {"Verdict", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

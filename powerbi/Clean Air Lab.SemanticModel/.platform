@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Clean Air Lab"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bf24fefb-34d6-51ef-88fe-114762e5ddfb"
+  }
+}

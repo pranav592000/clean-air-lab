@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["_Measures", "Actions", "City", "CutBurning", "CutDust", "CutHomes", "CutIndustry", "CutVehicles", "Daily", "Date", "Diwali", "GrapEvents", "GrapPath", "Lockdown", "LockdownVerdict", "OddEven", "Reach", "Sources", "Stations", "Warning", "Weekend"]
+
+ref table _Measures
+ref table Actions
+ref table City
+ref table CutBurning
+ref table CutDust
+ref table CutHomes
+ref table CutIndustry
+ref table CutVehicles
+ref table Daily
+ref table 'Date'
+ref table Diwali
+ref table GrapEvents
+ref table GrapPath
+ref table Lockdown
+ref table LockdownVerdict
+ref table OddEven
+ref table Reach
+ref table Sources
+ref table Stations
+ref table Warning
+ref table Weekend
